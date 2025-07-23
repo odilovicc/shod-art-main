@@ -71,7 +71,7 @@
 </template>
 <script setup lang="ts">
 const PrimeButton = defineAsyncComponent(() => import("primevue/button"));
-type ButtonType = "primary" | "info" | "success" | "warning" | "danger" | "stock" | "custom";
+type ButtonType = "primary" | "info" | "success" | "warning" | "danger" | "stock" | "custom" | "ui-primary";
 
 const props = withDefaults(
   defineProps<{

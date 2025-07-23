@@ -10,5 +10,13 @@
 }
 
 body {
-    font-family: "Inter", sans-serif !important;
+    font-family: "Spectral", sans-serif !important;
+}
+
+p {
+    font-family: "Josefin Sans" !important;
+}
+
+.p-carousel-indicator-active .p-carousel-indicator-button {
+    background: var(--primary-color) !important;
 }

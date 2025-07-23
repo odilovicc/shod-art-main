@@ -2,7 +2,7 @@
     <div class="offer-container">
         <h1 class="offer-title">Hoziroq biz bilan bog'lanish uchun telefon raqamingizni qoldiring</h1>
         <p class="offer-subtext">Tez orada siz bilan bog'lanamiz va barcha savollaringizga javob beramiz.</p>
-        <InputMask id="basic" class="offer-input" v-model="phoneNumber" mask="+999-(99)-999-99-99"
+        <InputMask id="basic" class="offer-input placeholder:text-[#808080]" v-model="phoneNumber" mask="+999-(99)-999-99-99"
             placeholder="+998-(99)-999-99-99" />
         <button class="user-hero-button" @click="onSendPhone">Raqamni qoldirish</button>
     </div>

@@ -4,59 +4,9 @@
             <!-- Логотип -->
             <div class="footer-logo">
                 <h1>SHOD-ART</h1>
+                <span class="">&copy; All rights reserved;</span>
             </div>
 
-            <!-- Помощь и информация -->
-            <div class="footer-links">
-                <div class="footer-links-section">
-                    <h2>HELP & INFORMATION</h2>
-                    <ul>
-                        <li><a href="#">35% Off Black Friday VIP - Sign Up</a></li>
-                        <li><a href="#">Black Friday FAQs</a></li>
-                        <li><a href="#">Best Sellers</a></li>
-                        <li><a href="#">Latest Arrivals</a></li>
-                        <li><a href="#">About us</a></li>
-                        <li><a href="#">Contact Customer Support</a></li>
-                        <li><a href="#">Taskrabbit Mounting / Assembly Service</a></li>
-                        <li><a href="#">How To Hang Your Mirror</a></li>
-                        <li><a href="#">Delivery, Returns & Exchanges</a></li>
-                        <li><a href="#">International Delivery & Returns</a></li>
-                        <li><a href="#">Payment</a></li>
-                        <li><a href="#">FAQ</a></li>
-                        <li><a href="#">Blog</a></li>
-                    </ul>
-                </div>
-
-                <!-- Покупки с уверенностью -->
-                <div class="footer-links-section">
-                    <h2>SHOP WITH CONFIDENCE</h2>
-                    <ul>
-                        <li><a href="#">Can I Hold My Order?</a></li>
-                        <li><a href="#">Free UK Delivery + 90 Days Free Returns</a></li>
-                        <li><a href="#">10 Year Warranty Guarantee</a></li>
-                        <li><a href="#">100% Secure Checkout</a></li>
-                        <li><a href="#">Our Plastic Neutral Mission</a></li>
-                        <li><a href="#">Trade</a></li>
-                    </ul>
-                </div>
-
-                <!-- Условия и положения -->
-                <div class="footer-links-section">
-                    <h2>TERMS & CONDITIONS</h2>
-                    <ul>
-                        <li><a href="#">T&Cs</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Terms of Service</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Контактная информация -->
-            <div class="footer-contact">
-                <p>Head Office: SHOD-ART, 2 Wellington Cl, Parkgate Industrial Estate, Knutsford WA16 8XL</p>
-                <p>Company Number: 07205943</p>
-                <p>VAT Number: 786452685</p>
-            </div>
 
             <!-- Социальные сети -->
             <div class="footer-social">
@@ -99,6 +49,7 @@ export default {
   
         .footer-logo {
           margin-bottom: 40px;
+          text-align center
   
           h1 {
             font-size: 2.5rem;

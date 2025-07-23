@@ -1,0 +1,187 @@
+.navbar {
+  &-container {
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+    margin: 0 auto;
+    width: 90%;
+    max-width: 1200px;
+    position: relative;
+
+    @media (max-width: 768px) {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  &-navigation {
+    &-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 1rem;
+
+      @media (max-width: 768px) {
+        gap: 0.5rem;
+      }
+    }
+
+    &-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: fit-content;
+
+      &:hover {
+        cursor: pointer;
+      }
+
+      h1 {
+        font-weight: 900;
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        white-space: nowrap;
+
+        @media (max-width: 480px) {
+          font-size: 1rem;
+        }
+      }
+
+      img {
+        width: 2.5rem;
+        height: auto;
+
+        @media (max-width: 480px) {
+          width: 2rem;
+        }
+      }
+    }
+
+    &-links {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE and Edge */
+
+      &::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+      }
+
+      @media (max-width: 768px) {
+        gap: 0.5rem;
+        padding: 0.5rem 0;
+      }
+    }
+
+    &-link {
+      padding: 0.5rem 0.75rem;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      color: #333;
+      transition: all 0.2s ease;
+      border-radius: 4px;
+
+      @media (max-width: 768px) {
+        padding: 0.5rem;
+        font-size: 0.6875rem;
+      }
+
+      &:hover {
+        color: var(--secondary-color);
+        background-color: rgba(0, 0, 0, 0.03);
+      }
+
+      &.active {
+        background: var(--secondary-color);
+        color: #fff;
+      }
+
+      &.router-link-exact-active {
+        background: var(--secondary-color);
+        color: #fff;
+      }
+    }
+
+    /* Mobile menu button (добавить в template) */
+    &-mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      padding: 0.5rem;
+      cursor: pointer;
+
+      @media (max-width: 768px) {
+        display: block;
+      }
+
+      svg {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
+  }
+
+  /* Мобильное меню (добавить в template) */
+  &-mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #fff;
+    z-index: 1000;
+    padding: 1rem;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow-y: auto;
+
+    &.is-open {
+      display: flex;
+    }
+
+    &-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    &-close {
+      background: none;
+      border: none;
+      padding: 0.5rem;
+      cursor: pointer;
+    }
+
+    &-link {
+      width: 100%;
+      padding: 1rem 0;
+      font-size: 1rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+  }
+}
+
+/* Дополнительные медиазапросы */
+@media (max-width: 768px) {
+  .navbar-navigation-links {
+    display: none; /* Скрываем обычные ссылки на мобильных */
+  }
+
+  .navbar-navigation-logo {
+    flex-grow: 1;
+  }
+}

@@ -20,10 +20,14 @@ export default defineNuxtConfig({
   },
   googleFonts: {
     families: {
-      Inter: {
+      Spectral: {
         wght: [100, 400, 700, 900],
         ital: [100, 400, 700]
-      }
+      },
+      "Josefin Sans": {
+        wght: [100, 400, 700, 900],
+        ital: [100, 400, 700]
+      },
     },
     display: 'swap',
     preconnect: true
