@@ -1,0 +1,38 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  TARGET_SERVER_HOST: "95.181.212.2" # IP VPS
+  TARGET_SERVER_USER: "root" # Пользователь VPS
+  TARGET_SERVER_APP_PATH: "/root/projects/shod-art/shod-art-main" # Путь к приложению
+
+build:
+  stage: build
+  image: node:20
+  script:
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - .output/
+  only:
+    - main
+
+deploy:
+  stage: deploy
+  image: alpine
+  before_script:
+    - apk add --no-cache openssh-client rsync
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -H $TARGET_SERVER_HOST >> ~/.ssh/known_hosts
+  script:
+    - rsync -avz --delete .output/ $TARGET_SERVER_USER@$TARGET_SERVER_HOST:$TARGET_SERVER_APP_PATH/
+    - ssh $TARGET_SERVER_USER@$TARGET_SERVER_HOST "
+        cd $TARGET_SERVER_APP_PATH &&
+        npm ci --production &&
+        pm2 restart my-app || pm2 start .output/server/index.mjs --name my-app"
+  only:
+    - main
