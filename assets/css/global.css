@@ -17,6 +17,15 @@ p {
     font-family: "Josefin Sans" !important;
 }
 
+span {
+    font-family: "EB Garamond" !important;
+    font-style: italic;
+}
+
 .p-carousel-indicator-active .p-carousel-indicator-button {
     background: var(--primary-color) !important;
+}
+.p-badge-circle {
+    background: var(--secondary-color) !important;
+    padding: 1px !important;
 }

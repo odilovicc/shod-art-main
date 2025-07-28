@@ -1,18 +1,19 @@
 export interface IAnyObject {
     [key: string]: any 
 }
-export type Product = {
-    id: number;
-    name: string;
-    size: string;
-    price: number;
-    originalPrice: number | null; // null, если нет скидки
-    rating: number;
-    reviews: number;
-    tags: string[]; // Метки, например: "Limited Offer", "Top Rated"
-    imageUrl: string;
-    description: string;
-};
+
+export interface Product {
+  id: string; // UUID
+  title: string;
+  price: number;
+  width?: number | null; // необязательное поле
+  height?: number | null; // необязательное поле
+  quantity: number;
+  image_urls: string[]; // массив URL изображений
+  description: string;
+  created_at: Date;
+  updated_at: Date;
+}
 
 interface IBaseNavLink {
     type: 'link' | 'button' | 'dropdown';

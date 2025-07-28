@@ -1,0 +1,150 @@
+.order {
+    &-wrapper {
+        width: 85%;
+        margin: 0 auto;
+        padding: 20px 0;
+        position: relative;
+    }
+    &-title {
+        font-size: 24px;
+        font-weight: 500;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+    }
+    &-usercart {
+        &-container {
+            border-bottom: 1px solid var(--primary-color);
+            padding-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        &-product {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            img {
+                max-width: 50px;
+                // border-radius: 12px;
+            }
+
+            h1 {
+                font-size: 16px;
+                width: 80%;
+                font-weight: lighter;
+            }
+            span {
+                font-weight: bold;
+                font-style: italic;
+            }
+        }
+    }
+
+    &-delivery {
+        &-container {
+            padding: 50px;
+            background: rgba(252, 252, 252/1);
+        }
+        &-title {
+            font-size: 24px;
+            font-weight: 600;
+
+            span {
+                font-weight: lighter;
+            }
+        }
+        &-time {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+    }
+
+    &-checkout {
+        &-container {
+            background-color: rgb(241 242 242/1);
+            padding: 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            // justify-content: space-between;
+            position: fixed;
+            right: 100px;
+            width: 40%;
+            gap: 20px;
+        }
+        &-title {
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--primary-color);
+        }
+
+        &-field {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+
+            span {
+                color: rgb(157 158 158/1);
+            }
+
+            &-total {
+                font-size: 18px;
+                font-weight: bold;
+                display: flex;
+                justify-content: space-between;
+            }
+        }
+    }
+
+
+    // REGISTER
+
+    &-register {
+        &-container {
+            display: flex;
+            gap: 100px;
+            background: var(--primary-color);
+            min-height: calc(100vh - 72px);
+        }
+        &-form {
+            &-wrapper {
+                width: 80%;
+                min-height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            &-container {
+                width: 40vw;
+                background: #fff;
+                padding: 30px;
+            }
+            &-title {
+                text-align: center;
+                font-size: 24px;
+            }
+            &-description {
+                color: var(--secondary-color);
+                text-align: center;
+                margin-bottom: 20px;
+                margin-top: 10px;
+            }
+        }
+        &-cart {
+            &-wrapper {
+                width: 50%;
+                height: calc(100vh - 72px);
+            }
+            &-container {
+                height: 100%;
+                background: url("/images/registerOrderSide.jpg");
+                background-size: 100%;
+                background-position: center;
+                background-repeat: no-repeat;
+            }
+        }
+    }
+}

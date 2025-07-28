@@ -31,7 +31,7 @@
           'p-button-icon-right': !!label,
         }"
       />
-      <span class="app-button-badge">{{badge}}</span>
+      <span class="app-button-badge" v-if="!!badge">{{badge}}</span>
     </template>
   </PrimeButton>
   <PrimeButton
@@ -44,12 +44,10 @@
       <app-icon
         v-if="prefixIcon"
         :icon="prefixIcon"
-        :class="{ 'p-button-icon': true, 'p-button-icon-left': !!label }"
       />
       <app-icon
         v-if="loading"
         icon="spin pi-spinner"
-        :class="{ 'p-button-icon': true, 'p-button-icon-left': !!label }"
       />
       <img
         v-if="imageIcon"
@@ -71,7 +69,7 @@
 </template>
 <script setup lang="ts">
 const PrimeButton = defineAsyncComponent(() => import("primevue/button"));
-type ButtonType = "primary" | "info" | "success" | "warning" | "danger" | "stock" | "custom" | "ui-primary";
+type ButtonType = "primary" | "info" | "success" | "warning" | "danger" | "stock" | "custom" | "ui-primary" | "danger-icon";
 
 const props = withDefaults(
   defineProps<{

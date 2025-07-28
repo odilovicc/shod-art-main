@@ -1,0 +1,54 @@
+.reviews {
+    &-wrapper {
+        padding: 50px 100px;
+        background-color: var(--primary-color);
+        position: relative;
+    }
+
+    &-title {
+        font-size: 28px;
+        font-weight: 600;
+        text-align: center;
+        color: #fff;
+        padding-bottom: 20px;
+    }
+
+    &-texture {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.2;
+    }
+
+}
+.review {
+    &-container {
+        text-align: center;
+        margin-top: 50px;
+        display: flex;
+        gap: 20px;
+        background-color: white;
+    }
+    &-text {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        justify-content: center;
+    }
+    &-username {
+        font-size: 32px;
+    }
+    &-master {
+        font-size: 18px;
+        color: var(--primary-color);
+    }
+    &-description {
+        font-size: 20px;
+        font-style: italic;
+    }
+    &-image {
+        max-width: 200px;
+    }
+}

@@ -6,6 +6,7 @@
           :label="field.label"
           :class="field.class"
           :error="field.error"
+          :required="field.validationRules?.includes(ValidationRuleType.REQUIRED)"
         >
           <component
             :is="getFieldComponent(field.type)"
@@ -14,7 +15,10 @@
             @input="validateField(field)"
             :error="field.error"
             :disabled="props.formLoading"
+            :list="field.list"
+            :initialValue="field.initialValue"
           />
+
         </AppFormField>
       </div>
     </div>
@@ -33,6 +37,11 @@ import {
   ValidationRuleType,
   type FormField,
 } from "~/types/form";
+import AppFormInputNumber from "./AppFormInputNumber.vue";
+import AppFormSelect from "./AppFormSelect.vue";
+import AppFormInputMask from "./AppFormInputMask.vue";
+import AppFormFile from "./AppFormFile.vue";
+import AppFormTextarea from "./AppFormTextarea.vue";
 
 // Пропсы формы
 const props = defineProps<{
@@ -44,6 +53,8 @@ const props = defineProps<{
 // Реактивные данные формы
 const formData = reactive({});
 
+const t = (s: any) => {return s}
+
 // Инициализация данных формы
 props.fields.flat().forEach((field) => {
   formData[field.key] = ""; // Заполняем пустыми значениями
@@ -52,11 +63,11 @@ props.fields.flat().forEach((field) => {
 // Правила валидации
 const validationRules = {
   [ValidationRuleType.REQUIRED]: (value: any) =>
-    !!value || "Это обязательное поле",
+    !!value || t('Bo\'sh joylarni to\'ldiring'),
   [ValidationRuleType.EMAIL]: (value: string) =>
-    /\S+@\S+\.\S+/.test(value) || "Неверная почта",
+    /\S+@\S+\.\S+/.test(value) || t('form.email'),
   [ValidationRuleType.PASSWORD]: (value: string) =>
-    value.length >= 6 || "Пароль должен содержать не менее 6 символов",
+    value.length >= 6 || t('form.pswvalid'),
 };
 
 // Валидация полей
@@ -98,6 +109,16 @@ const getFieldComponent = (type: FormFieldType) => {
       return AppFormInputText;
     case FormFieldType.PASSWORD:
       return AppFormInputPassword;
+    case FormFieldType.NUMBER:
+      return AppFormInputNumber;
+    case FormFieldType.SELECT:
+      return AppFormSelect
+    case FormFieldType.PHONE:
+      return AppFormInputMask
+    case FormFieldType.FILE:
+      return AppFormFile
+    case FormFieldType.TEXTAREA:
+      return AppFormTextarea
     default:
       return AppFormInputText;
   }

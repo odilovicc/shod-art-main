@@ -3,6 +3,7 @@
     &-primary {
         background var(--primary-color) !important
         border-color var(--primary-color) !important
+        align-items center
     }
     &-stock {
         background none !important
@@ -17,6 +18,16 @@
     &-danger {
         background #c75b56 !important
         border-color #c75b56 !important    
+
+        &-icon {
+            background transparent !important
+            border-color transparent !important
+            color #c75b56
+
+            &:hover {
+                color #c75b56 !important
+            }
+        }
     }
 
     &-ui-primary {

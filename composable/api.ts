@@ -8,7 +8,7 @@ const AUTH_TOKEN_COOKIE_KEY = "USER_TOKEN"
 
 
 export const useApi = (options?: IApiOptions) => {
-    const getActiveBaseUrl = () => 'https://dev-api.shod-art.uz'
+    const getActiveBaseUrl = () => 'http://localhost:5252'
     const mainStore = useMainStore()
     const authRedirect = getField(options, 'authRedirect', true);   
     const router = useRouter()

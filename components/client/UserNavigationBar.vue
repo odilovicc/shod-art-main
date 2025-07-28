@@ -1,7 +1,7 @@
 <template>
   <div class="navbar-container">
     <div class="navbar-navigation-container">
-      <div class="navbar-navigation-logo">
+      <div class="navbar-navigation-logo" @click="$router.push('/')">
         <img src="/logo.png" alt="Logo" />
         <h1>SHOD-ART</h1>
       </div>
@@ -17,7 +17,14 @@
           {{ el.name }}
         </NuxtLink>
       </div>
-
+      
+              <PrimeBadge :value="userCart.length" class="z-10">
+                <AppButton
+                  prefix-icon="shopping-cart"
+                  @click="userCartSidebarRef.open()"
+                />
+              </PrimeBadge>
+        
       <!-- Кнопка мобильного меню -->
       <button class="navbar-navigation-mobile-toggle" @click="toggleMobileMenu">
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -51,10 +58,16 @@
       </NuxtLink>
     </div>
   </div>
+
+  <UserCartSidebar ref="userCartSidebarRef"/>
 </template>
 
 <script setup lang="ts">
+import PrimeBadge from 'primevue/overlaybadge'
 import { ref } from 'vue';
+
+const {userCart} = useProductStore()
+const userCartSidebarRef = ref()
 
 const navLinks = ref([
   {

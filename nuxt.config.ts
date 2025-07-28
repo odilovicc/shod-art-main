@@ -28,6 +28,10 @@ export default defineNuxtConfig({
         wght: [100, 400, 700, 900],
         ital: [100, 400, 700]
       },
+      'EB Garamond': {
+        wght: [100, 400, 500, 600, 700],
+        italic: [100, 400, 500, 600, 700],
+      }
     },
     display: 'swap',
     preconnect: true

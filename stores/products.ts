@@ -4,6 +4,7 @@ import type { Product } from "~/types/helpers";
 export const useProductStore = defineStore('product', () => {
 
     const {fetchDataClient} = useApi()
+    const userCart = ref<Product[]>([])
 
     function getProducts() {
         return new Promise((res, rej) => {
@@ -13,8 +14,14 @@ export const useProductStore = defineStore('product', () => {
         })
     }
 
+    function addToCart(el: Product) {
+        userCart.value.push(el)
+    }
+
 
     return {
-        getProducts
+        getProducts,
+        userCart,
+        addToCart
     }
 })

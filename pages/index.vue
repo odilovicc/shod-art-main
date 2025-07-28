@@ -8,26 +8,6 @@
     <div class="user-products-container">
         <div class="user-products-text">
             <h1 class="user-products-title">Precision & Elegance, Since 2010.</h1>
-            <!-- <p class="user-products-subtitle">
-                <p class="mb-2">
-                    “SHOD-ART” компанияси ўзида санъат, қулайлик ва сифатни мужассам этган, хонадонларга гўзаллик ҳамда қулайлик бағишлаб турувчи юқори сифатли маҳаллий ёғочлардан тайёрланган мебеллар ишлаб чиқишни ўз олдига мақсад қилиб олган.
-                </p>
-                
-                <p class="mb-2">
-                    Ушбу миллий маҳсулотлар кўп йиллик маҳаллий ёғоч устачилиги амалий санъати ва замонавий мебелсозлик услублари уйғунлигида маҳсулотлар тайёрлайди. Ҳар бир мебель юқори сифатли маҳаллий, сара  ёғочлардан тайёрланиб, бир неча босқичли пардозлаш ва лаклаш жараёнларидан ўтказилади. Бу эса маҳсулотнинг ажойиб эстетик кўриниши, табиий ранги ва кўп йиллик сифатини кафолатлайди.
-                </p>
-
-                <p class="mb-2">
-                    Шунингдек биз харидорнинг талаб ҳамда таклифидан келиб чиқиб, каталогда суратлари берилган мебель намуналарини буюртма асосида тайёрлаб берамиз. Бунда харидорнинг талаб ва таклифлари тўла инобатга олиниб шу асосида маҳсулот тайёрланади.
-                </p>
-
-                <p class="mb-2">
-                    Агар сиз хонадонингизни хақиқий табиий ёғочдан ясалган нафис мебель билан безатмоқчи бўлсангиз  “SHOD-ART” маҳсулотлари билан танишиб чиқинг ва бизга мурожаат қилинг.
-                </p>
-
-                ХОНАДОНИНГИЗГА ҚУЛАЙЛИК ВА КЎРК БАҒИШЛАШДАН МАМНУН БЎЛАМИЗ!
-            </p> -->
-
             <div class="user-products-cards">
                 <div class="user-products-card">
                     <div class="user-products-card-image">
@@ -79,8 +59,8 @@
             <div class="top-product-card" v-for="el in products">
                 <div>
                     <Carousel :value="el.image_urls" :show-navigators="false" :circular="true">
-                        <template #item="{data}">
-                            <img :src="data" class="w-full"/>
+                        <template #item="{ data }">
+                            <img :src="data" class="w-full" />
                         </template>
                     </Carousel>
                 </div>
@@ -100,8 +80,8 @@
                 </div>
 
                 <div class="top-product-actions">
-                    <button class="app-button-primary flex p-3 rounded-full">
-                        <i class="pi pi-cart-plus"></i>
+                    <button class="app-button-primary flex p-3 rounded-full" @click="addToCart(el)">
+                        <i class="pi pi-cart-plus text-white"></i>
                     </button>
                 </div>
             </div>
@@ -126,22 +106,31 @@
             <p>Buyuk Britaniya va Shimoliy Irlandiyaga bepul yetkazib berish</p>
         </div>
     </div>
+    <UserReviews/>
     <ExclusiveOffer />
     <AppFooter />
     <Toast />
 </template>
 <script setup lang="ts">
+import type { Product } from '~/types/helpers'
+import UserCartSidebar from '~/components/client/UserCartSidebar.vue'
+import UserReviews from '~/components/client/UserReviews.vue'
+
 
 useHead({
     title: generateHeadTitle('Asosiy')
 })
 
-const {getProducts} = useProductStore()
-const products = ref([])
+const { getProducts, addToCart: addToCartStore, userCart } = useProductStore()
+const products = ref<Product[] | unknown>([])
+const userCartSidebarRef = ref<InstanceType<typeof UserCartSidebar> | null>(null)
+
+function addToCart(el: Product) {
+  addToCartStore(el)
+}
 
 onMounted(() => {
-    getProducts()
-        .then((data) => products.value = data)
+  getProducts().then((data) => products.value = data)
 })
 </script>
 <style src="~/assets/stylus/pages/index.styl"></style>
